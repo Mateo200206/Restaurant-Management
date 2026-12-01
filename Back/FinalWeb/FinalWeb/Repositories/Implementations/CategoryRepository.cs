@@ -33,9 +33,9 @@ namespace FinalWeb.Repositories.Implementations
         public void UpdateCategory(Category updatedCategory, int categoryId)
         {
 
-            Category categoryToUpdate = _context.Categories.First(c => c.Id == categoryId);   // 1. traigo el que está en la base
-            categoryToUpdate.Name = updatedCategory.Name;                  // 2. le copio los datos nuevos
-            _context.SaveChanges();                                          // 3. EF detecta los cambios y guarda
+            Category categoryToUpdate = _context.Categories.First(c => c.Id == categoryId);                   
+            categoryToUpdate.Name = updatedCategory.Name;                                                    
+            _context.SaveChanges();                                                                         
         }
 
     }

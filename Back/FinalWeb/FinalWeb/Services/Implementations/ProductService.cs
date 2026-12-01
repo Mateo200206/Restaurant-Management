@@ -183,7 +183,7 @@ namespace FinalWeb.Services.Implementations
             }
 
             string header = "Categoria,Producto,Descripcion,Precio,Descuento,PrecioFinal,Destacado,HappyHour\n";
-                                    //combina todos los elementos en un solo resultado
+                                        //combina todos los elementos en un solo resultado
             string menuData = products.Aggregate(header, (result, product) =>
                 result +
                 $"{Quote(product.Category.Name)}," +

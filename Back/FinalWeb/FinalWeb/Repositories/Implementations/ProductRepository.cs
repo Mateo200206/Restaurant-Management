@@ -28,7 +28,7 @@ namespace FinalWeb.Repositories.Implementations
         }
         public Product? GetProductById(int id)
         {
-            return _context.Products.Include(p => p.Category).SingleOrDefault(p => p.Id == id);
+            return _context.Products.Include(p => p.Category).SingleOrDefault(p => p.Id == id); 
         }
         public void DeleteProduct(Product product)
         {
@@ -38,14 +38,14 @@ namespace FinalWeb.Repositories.Implementations
         public void UpdateProduct(Product updatedProduct, int productId)
         {
 
-            Product productToUpdate = _context.Products.First(p => p.Id == productId);   // 1. traigo el que está en la base
-            productToUpdate.Name = updatedProduct.Name;                  // 2. le copio los datos nuevos
+            Product productToUpdate = _context.Products.First(p => p.Id == productId);              
+            productToUpdate.Name = updatedProduct.Name;                                          
             productToUpdate.Description = updatedProduct.Description;
             productToUpdate.Price = updatedProduct.Price;
             productToUpdate.ImageUrl = updatedProduct.ImageUrl;
             productToUpdate.IsFeatured = updatedProduct.IsFeatured;
             productToUpdate.CategoryId = updatedProduct.CategoryId;
-            _context.SaveChanges();                                          // 3. EF detecta los cambios y guarda
+            _context.SaveChanges();                                          
         }
     }
 }

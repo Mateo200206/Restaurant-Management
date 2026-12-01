@@ -30,8 +30,8 @@ namespace FinalWeb.Controllers
 
             //armar el token
             var securityPassword = new SymmetricSecurityKey(
-                Encoding.ASCII.GetBytes(_config["Authentication:SecretForKey"]!));                       //lee SecretForKey del appsettings y la pasa a bytes
-            var credentials = new SigningCredentials(securityPassword, SecurityAlgorithms.HmacSha256);  //firma: con la secretKey y el algoritmo HS256
+                Encoding.ASCII.GetBytes(_config["Authentication:SecretForKey"]!));                       
+            var credentials = new SigningCredentials(securityPassword, SecurityAlgorithms.HmacSha256);  
 
             var claimsForToken = new List<Claim>();                                 //los claims son datos en clave → valor que permiten guardar información del usuario
             claimsForToken.Add(new Claim("sub", restaurant.Id.ToString()));        //"sub" es una clave estándar para el id

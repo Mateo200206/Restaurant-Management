@@ -1,69 +1,52 @@
-<div class="encabezado">
+<div class="page-header">
   <h1>Mi panel</h1>
-  <div class="acciones">
-    <a class="pill" routerLink="/admin/account">
-      <i class="ph-bold ph-user" aria-hidden="true"></i> Mi cuenta
-    </a>
-    <button class="pill" (click)="onExportMenu()">
-      <i class="ph-bold ph-download-simple" aria-hidden="true"></i> Exportar CSV
-    </button>
-    <a class="pill llena" routerLink="/admin/products/new">
-      <i class="ph-bold ph-plus" aria-hidden="true"></i> Nuevo producto
-    </a>
+  <div class="actions">
+    <a class="button secondary" routerLink="/admin/account">Mi cuenta</a>
+    <button class="secondary" (click)="onExportMenu()">Exportar CSV</button>
+    <a class="button" routerLink="/admin/products/new">Nuevo producto</a>
   </div>
 </div>
 
 @if (loading()) {
   <app-spinner />
 } @else {
-  <section class="bloque">
+  <section class="block">
     <h2>Mis categorías</h2>
 
-    <form class="nueva-categoria" (submit)="onSubmitCategory($event)">
-      <input
-        class="input"
-        type="text"
-        aria-label="Nombre de la categoría"
-        placeholder="Nombre de la categoría"
-        [formField]="categoryForm.name">
+    <form class="new-category" (submit)="onSubmitCategory($event)">
+      <input type="text" placeholder="Nombre de la categoría" [formField]="categoryForm.name">
 
       @if (editingCategoryId()) {
-        <button [disabled]="categoryForm().invalid()">Guardar</button>
-        <button class="pill" type="button" (click)="onCancelEdit()">Cancelar</button>
+        <button type="submit" [disabled]="categoryForm().invalid() || sending()">Guardar</button>
+        <button class="secondary" type="button" (click)="onCancelEdit()">Cancelar</button>
       } @else {
-        <button [disabled]="categoryForm().invalid()">
-          <i class="ph-bold ph-plus" aria-hidden="true"></i> Agregar
-        </button>
+        <button type="submit" [disabled]="categoryForm().invalid() || sending()">Agregar</button>
       }
     </form>
 
-    <div class="chips">
-      @for (category of categoriesService.myCategories(); track category.id) {
-        <div class="chip" [class.editando]="editingCategoryId() === category.id">
-          <span>{{ category.name }}</span>
-          <button class="icono" (click)="onEditCategory(category)" [attr.aria-label]="'Editar ' + category.name">
-            <i class="ph-bold ph-pencil-simple" aria-hidden="true"></i>
-          </button>
-          <button class="icono" (click)="onDeleteCategory(category.id)" [attr.aria-label]="'Eliminar ' + category.name">
-            <i class="ph-bold ph-trash" aria-hidden="true"></i>
-          </button>
+    @for (category of categoriesService.myCategories(); track category.id) {
+      <div class="row" [class.editing]="editingCategoryId() === category.id">
+        <span>{{ category.name }}</span>
+        <div class="buttons">
+          <button class="secondary small" (click)="onEditCategory(category)">Editar</button>
+          <button class="danger small" (click)="onDeleteCategory(category.id)">Eliminar</button>
         </div>
-      } @empty {
-        <p class="vacio">Todavía no tenés categorías. Creá una para poder cargar productos.</p>
-      }
-    </div>
+      </div>
+    } @empty {
+      <p class="message">Todavía no tenés categorías. Creá una para poder cargar productos.</p>
+    }
   </section>
 
-  <section class="bloque">
+  <section class="block">
     <h2>Mis productos</h2>
 
     @if (categoriesService.myCategories().length > 0) {
-      <nav class="filtro" aria-label="Filtrar productos por categoría">
-        <button class="pill" [class.activo]="filterCategoryId() === null" (click)="filterCategoryId.set(null)">
+      <nav class="filter">
+        <button class="secondary small" [class.active]="filterCategoryId() === null" (click)="filterCategoryId.set(null)">
           Todas
         </button>
         @for (category of categoriesService.myCategories(); track category.id) {
-          <button class="pill" [class.activo]="filterCategoryId() === category.id" (click)="filterCategoryId.set(category.id)">
+          <button class="secondary small" [class.active]="filterCategoryId() === category.id" (click)="filterCategoryId.set(category.id)">
             {{ category.name }}
           </button>
         }
@@ -71,19 +54,19 @@
     }
 
     @for (product of filteredProducts(); track product.id) {
-      <article class="producto">
-        <div class="info">
-          <span class="categoria">{{ categoryName(product.categoryId) }}</span>
-          <h3>
-            {{ product.name }}
+      <article class="row">
+        <div>
+          <p class="message">{{ categoryName(product.categoryId) }}</p>
+          <h3>{{ product.name }}</h3>
+          <div class="tags">
             @if (product.isFeatured) {
-              <i class="ph-bold ph-push-pin chincheta" role="img" aria-label="Destacado"></i>
+              <span class="tag">Destacado</span>
             }
             @if (product.hasHappyHour) {
-              <i class="ph-bold ph-martini happy" role="img" aria-label="Happy hour"></i>
+              <span class="tag">Happy hour</span>
             }
-          </h3>
-          <p class="precio">
+          </div>
+          <p class="price">
             @if (product.discountPercentage > 0) {
               <s>${{ product.price }}</s>
             }
@@ -91,28 +74,19 @@
           </p>
         </div>
 
-        <div class="botones">
-          <button
-            class="icono"
-            [class.activo]="product.hasHappyHour"
-            (click)="onToggleHappyHour(product.id, !product.hasHappyHour)"
-            [attr.aria-label]="product.hasHappyHour ? 'Quitar happy hour' : 'Activar happy hour'"
-            [attr.title]="product.hasHappyHour ? 'Quitar happy hour' : 'Activar happy hour'">
-            <i class="ph-bold ph-martini" aria-hidden="true"></i>
+        <div class="buttons">
+          <button class="secondary small" (click)="onToggleHappyHour(product.id, !product.hasHappyHour)">
+            @if (product.hasHappyHour) { Quitar happy hour } @else { Activar happy hour }
           </button>
-          <a class="icono" [routerLink]="['/admin/products', product.id, 'edit']" aria-label="Editar producto" title="Editar">
-            <i class="ph-bold ph-pencil-simple" aria-hidden="true"></i>
-          </a>
-          <button class="icono" (click)="onDeleteProduct(product.id)" aria-label="Eliminar producto" title="Eliminar">
-            <i class="ph-bold ph-trash" aria-hidden="true"></i>
-          </button>
+          <a class="button secondary small" [routerLink]="['/admin/products', product.id, 'edit']">Editar</a>
+          <button class="danger small" (click)="onDeleteProduct(product.id)">Eliminar</button>
         </div>
       </article>
     } @empty {
       @if (filterCategoryId() === null) {
-        <p class="vacio">Todavía no cargaste productos. Tocá "Nuevo producto" para empezar.</p>
+        <p class="message">Todavía no cargaste productos</p>
       } @else {
-        <p class="vacio">No hay productos en esta categoría.</p>
+        <p class="message">No hay productos en esta categoría</p>
       }
     }
   </section>

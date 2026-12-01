@@ -40,7 +40,7 @@ export class ProductsService {
       headers: { Authorization: "Bearer " + this.authService.token() }
     });
     if (!response.ok) return false;
-    this.myProducts.update(lista => lista.filter(p => p.id !== id));
+    this.myProducts.update(list => list.filter(p => p.id !== id));
     return true;
   }
 
@@ -55,7 +55,7 @@ export class ProductsService {
     });
     if (!response.ok) return false;
     const newProduct : Product = await response.json();
-    this.myProducts.update(lista => [...lista, newProduct]);
+    this.myProducts.update(list => [...list, newProduct]);
     return true;
   }
 
@@ -107,7 +107,7 @@ export class ProductsService {
     });
     if (!response.ok) return false;
 
-    const file = await response.blob();  //lee la respuesta como archivo, no como texto ni JSON. "Blob" = un bloque de datos
+    const file = await response.blob();  //Blob = un bloque de data
     const url = URL.createObjectURL(file); //le da al archivo una dirección temporal dentro del navegador
 
     const link = document.createElement("a"); //crea un link invisible

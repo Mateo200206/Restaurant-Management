@@ -15,7 +15,7 @@ export class ThemeService {
   }
 
   applyTheme() {
-    const html = document.documentElement;
+    const html = document.documentElement; // la etiqueta <html>
     if (this.theme() === "auto") {
       html.removeAttribute("data-theme");
     } else {
@@ -23,12 +23,13 @@ export class ThemeService {
     }
   }
 
-  /** Devuelve true si lo que se ve en pantalla es el tema claro (también en modo auto) */
-  isLight() {
+ visibleTheme(): "light" | "dark" {
     if (this.theme() === "auto") {
-      return !window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const computerIsDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return computerIsDark ? "dark" : "light";
+    } else {
+      return this.theme() as "light" | "dark";
     }
-    return this.theme() === "light";
   }
 
   constructor() {

@@ -6,8 +6,8 @@ namespace FinalWeb.Repositories.Implementations
 {
     public class RestaurantRepository : IRestaurantRepository
     {
-        private RestaurantContext _context;
-        public RestaurantRepository(RestaurantContext context)
+        private RestaurantContext _context; //campo privado que vive dentro de la clase
+        public RestaurantRepository(RestaurantContext context) //Este constructor recibe el contexto por parámetro y lo guarda en el campo
         {
             _context = context;
         }

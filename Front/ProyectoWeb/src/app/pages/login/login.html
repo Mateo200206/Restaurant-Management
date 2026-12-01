@@ -1,22 +1,21 @@
-<!-- Formulario. From Uiverse.io by Yaya12085 -->
-<form class="form" (submit)="onLogin($event)">
-  <h1 class="title">Iniciar sesión</h1>
+<form class="card" (submit)="onLogin($event)">
+  <h1>Iniciar sesión</h1>
   <p class="message">Entrá para administrar la carta de tu restaurante.</p>
 
   <label>
-    <input class="input" type="email" placeholder=" " [formField]="loginForm.email">
-    <span>Email</span>
+    Email
+    <input type="email" [formField]="loginForm.email">
   </label>
 
   <label>
-    <input class="input" type="password" placeholder=" " [formField]="loginForm.password">
-    <span>Contraseña</span>
+    Contraseña
+    <input type="password" [formField]="loginForm.password">
   </label>
 
   @if (loginError()) {
-    <p class="error">Email o contraseña incorrectos</p>
+    <p class="error-text">Email o contraseña incorrectos</p>
   }
 
-  <button class="submit" [disabled]="loginForm().invalid()">Ingresar</button>
-  <p class="signin">¿No tenés cuenta? <a routerLink="/register">Registrate</a></p>
+  <button type="submit" [disabled]="loginForm().invalid() || sending()">Ingresar</button>
+  <p class="message center">¿No tenés cuenta? <a routerLink="/register">Registrate</a></p>
 </form>

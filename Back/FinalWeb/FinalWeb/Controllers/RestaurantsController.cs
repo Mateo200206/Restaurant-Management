@@ -48,7 +48,7 @@ namespace FinalWeb.Controllers
                 return Conflict("Ya existe este email");
             }
 
-            return CreatedAtAction(nameof(GetRestaurant), new { id = created.Id }, created);
+            return CreatedAtAction(nameof(GetRestaurant), new { id = created.Id }, created); //201 que nos devuelve el dto creado y donde se encuentra el nuevo restaurant, name of toma la ruta del metodo, el id completa el hueco.
         }
 
         [HttpPut]
@@ -66,6 +66,7 @@ namespace FinalWeb.Controllers
             {
                 return BadRequest(ex.Message);
             }
+
             if (!updated)
             {
                 return NotFound();

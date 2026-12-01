@@ -38,11 +38,10 @@ namespace FinalWeb.Controllers
                 return BadRequest("No tenés productos para exportar");
             }
 
-            byte[] bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv)).ToArray();
-            return File(bytes, "text/csv", "menu.csv");
+            byte[] bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv)).ToArray(); //convierte el texto a bytes(cod.utf-8) + marca BOM p excel. Junta estas 2 cosas y las mete en bytes[]
+            return File(bytes, "text/csv", "menu.csv"); //200 + el archivo, el tipo, y el nombre
         }
 
-        // Menú completo de un restaurante
         [HttpGet("/api/restaurants/{restaurantId}/products")]
         [AllowAnonymous]
         public IActionResult GetProductsByRestaurant(int restaurantId)
@@ -50,7 +49,6 @@ namespace FinalWeb.Controllers
             return Ok(_productService.GetProductsByRestaurant(restaurantId));
         }
 
-        // Productos de una categoría
         [HttpGet("/api/categories/{categoryId}/products")]
         [AllowAnonymous]
         public IActionResult GetProductsByCategory(int categoryId)
@@ -58,14 +56,13 @@ namespace FinalWeb.Controllers
             return Ok(_productService.GetProductsByCategory(categoryId));
         }
 
-        // Detalle de un producto
         [HttpGet("{productId}")]
         [AllowAnonymous]
         public IActionResult GetProductById(int productId)
         {
             if (productId <= 0)
             {
-                return BadRequest("El ID ingresado debe ser mayor a 0");
+                return BadRequest("El ID debe ser mayor a 0");
             }
 
             ProductDto? product = _productService.GetProductById(productId);

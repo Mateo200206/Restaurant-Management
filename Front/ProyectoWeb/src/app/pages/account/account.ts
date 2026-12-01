@@ -1,14 +1,15 @@
 import { Component, inject,signal } from '@angular/core';
 import { AuthService } from '../../services/auth-service';
 import { RestaurantsService } from '../../services/restaurants-service';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { UpdateAccountRequest } from '../../interfaces/auth';
 import { required, form, FormField, validate } from '@angular/forms/signals';
 import Swal from 'sweetalert2'
+import { Spinner } from '../../components/spinner/spinner';
 
 @Component({
   selector: 'app-account',
-  imports: [FormField],
+  imports: [FormField, RouterLink, Spinner],
   templateUrl: './account.html',
   styleUrl: './account.scss',
 })
@@ -16,6 +17,8 @@ export class Account {
   authService = inject(AuthService);
   restaurantService = inject(RestaurantsService);
   router = inject(Router)
+  sending = signal(false);
+  loading = signal(true);
 
   accountModel = signal<UpdateAccountRequest>({
     name: "",
@@ -26,7 +29,6 @@ export class Account {
   });
   accountForm = form(this.accountModel, (schema) => {
     required(schema.name);
-    // Si escribe una contraseña nueva, tiene que poner la actual
     validate(schema.currentPassword, ({ value }) => {
       if (this.accountModel().password !== "" && value() === "") {
         return { kind: "required", message: "Para cambiar la contraseña, poné la actual" };
@@ -36,40 +38,53 @@ export class Account {
   });
 
   async ngOnInit(){
-    const id = this.authService.getRestaurantId()
-    if (id){
-      const restaurant = await this.restaurantService.getRestaurantById(id);
-      if(restaurant){
-        this.accountModel.set({
-          name: restaurant.name,
-          description: restaurant.description ?? "",
-          imageUrl: restaurant.imageUrl ?? "",
-          password: "",
-          currentPassword: ""
-        });
+    try{
+      const id = this.authService.getRestaurantId()
+      if (id){
+        const restaurant = await this.restaurantService.getRestaurantById(id);
+        if(restaurant){
+          this.accountModel.set({
+            name: restaurant.name,
+            description: restaurant.description ?? "",
+            imageUrl: restaurant.imageUrl ?? "",
+            password: "",
+            currentPassword: ""
+          });
+        }
       }
+    }finally{
+      this.loading.set(false);
     }
   }
  
   async onSubmit(event: Event) {
     event.preventDefault();
-    const status = await this.authService.updateAccount(this.accountModel());
-
-    if (status === 204) {
-      // Limpio los campos de contraseña para que no queden escritos
-      this.accountModel.update(datos => ({ ...datos, password: "", currentPassword: "" }));
-      Swal.fire({
-        toast: true,
-        position: "top-end",
-        icon: "success",
-        title: "Datos actualizados",
-        showConfirmButton: false,
-        timer: 2000
-      });
-    } else if (status === 400) {
-      Swal.fire("Error", "La contraseña actual es incorrecta", "error");
-    } else {
-      Swal.fire("Error", "No se pudieron guardar los cambios", "error");
+    this.sending.set(true);
+    try{
+      const status = await this.authService.updateAccount(this.accountModel());
+      if (status === 204) {
+        this.accountModel.set({
+          name: this.accountModel().name,
+          description: this.accountModel().description,
+          imageUrl: this.accountModel().imageUrl,
+          password: "",
+          currentPassword: ""
+        });
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: "success",
+          title: "Datos actualizados",
+          showConfirmButton: false,
+          timer: 2000
+        });
+      } else if (status === 400) {
+        Swal.fire("Error", "La contraseña actual es incorrecta", "error");
+      } else {
+        Swal.fire("Error", "No se pudieron guardar los cambios", "error");
+      }
+    }finally{
+      this.sending.set(false);
     }
   }
 

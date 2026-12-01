@@ -18,19 +18,15 @@ export class Admin implements OnInit {
   categoriesService = inject(CategoriesService)
   editingCategoryId = signal<number | null>(null);
   loading = signal(true);
-
-  /** Categoría elegida para filtrar los productos (null = todas) */
   filterCategoryId = signal<number | null>(null);
+  sending = signal(false);
 
-  /** Los productos que se muestran: todos, o solo los de la categoría elegida.
-      Es computed: se recalcula solo cuando cambia el filtro o la lista de productos */
   filteredProducts = computed(() => {
     const id = this.filterCategoryId();
     if (id === null) return this.productsService.myProducts();
     return this.productsService.myProducts().filter(p => p.categoryId === id);
   });
 
-  /** Devuelve el nombre de una categoría a partir de su id */
   categoryName(id: number) {
     const category = this.categoriesService.myCategories().find(c => c.id === id);
     return category?.name ?? "";
@@ -75,14 +71,19 @@ export class Admin implements OnInit {
     event.preventDefault();
     const id = this.editingCategoryId();
     let res;
-    if (id){
-      res = await this.categoriesService.updateCategory(id, this.categoryModel().name);
-    }else{
-      res = await this.categoriesService.createCategory(this.categoryModel().name)
-    }
-    if (res){
-      this.categoryModel.set({name:""});
-      this.editingCategoryId.set(null);
+    this.sending.set(true);
+    try{
+      if (id){
+        res = await this.categoriesService.updateCategory(id, this.categoryModel().name);
+      }else{
+        res = await this.categoriesService.createCategory(this.categoryModel().name);
+      }
+      if (res){
+        this.categoryModel.set({name:""});
+        this.editingCategoryId.set(null);
+      }
+    }finally{
+      this.sending.set(false);
     }
   }
 
@@ -102,7 +103,6 @@ export class Admin implements OnInit {
       Swal.fire("Error", "No se pudo eliminar la categoría", "error");
       return;
     }
-    // Si estaba filtrando por la categoría borrada, vuelvo a "Todas"
     if (this.filterCategoryId() === id) this.filterCategoryId.set(null);
   }
 
@@ -118,6 +118,6 @@ export class Admin implements OnInit {
 
   async onExportMenu() {
     const ok = await this.productsService.exportMenu();
-    if (!ok) Swal.fire("Error", "No se pudo exportar. ¿Tenés productos cargados?", "error");
+    if (!ok) Swal.fire("Error", "No se pudo exportar", "error");
   }
 }

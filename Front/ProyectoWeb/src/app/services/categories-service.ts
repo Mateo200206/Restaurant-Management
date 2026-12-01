@@ -35,7 +35,7 @@ export class CategoriesService {
         headers: { Authorization: "Bearer " + this.authService.token() }
       });
       if (!response.ok) return false;
-      this.myCategories.update(lista => lista.filter(p => p.id !== id));
+      this.myCategories.update(list => list.filter(p => p.id !== id));
       await this.productsService.getMyProducts();
       return true;
     }
@@ -51,7 +51,7 @@ export class CategoriesService {
     });
     if (!response.ok) return false;
       const newCategory : Category = await response.json();
-      this.myCategories.update(lista => [...lista, newCategory]);
+      this.myCategories.update(list => [...list, newCategory]);
       return true;
   }
 
@@ -65,8 +65,8 @@ export class CategoriesService {
       body: JSON.stringify({name: name})        
     });
     if (!response.ok) return false;
-    this.myCategories.update(lista =>
-      lista.map(c => c.id === id ? { ...c, name: name } : c)
+    this.myCategories.update(list =>
+      list.map(c => c.id === id ? { ...c, name: name } : c)
     );
     return true;
   }

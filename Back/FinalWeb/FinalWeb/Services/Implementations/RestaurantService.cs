@@ -19,7 +19,7 @@ namespace FinalWeb.Services.Implementations
         public RestaurantDto? CreateRestaurant(CreateRestaurantDto dto)
         {
             Restaurant? restaurant = _restaurantRepository.GetByEmail(dto.Email);
-            if (restaurant != null) 
+            if (restaurant != null) //409
             {
                 return null;
             }
@@ -46,8 +46,7 @@ namespace FinalWeb.Services.Implementations
         public List<RestaurantDto> GetAllRestaurants()
         {
             List<Restaurant> restaurants = _restaurantRepository.GetAllRestaurants();
-            return restaurants
-                .Select(restaurant => new RestaurantDto
+            return restaurants.Select(restaurant => new RestaurantDto
                 {
                     Id = restaurant.Id,
                     Name = restaurant.Name,
@@ -77,7 +76,7 @@ namespace FinalWeb.Services.Implementations
             Restaurant? restaurant = _restaurantRepository.GetByEmail(dto.Email);
             if (restaurant is null || _passwordHasher.VerifyHashedPassword(restaurant, restaurant.Password, dto.Password) == PasswordVerificationResult.Failed)
             {
-                return null;
+                return null; //401
             }
             return restaurant;
         }
@@ -89,7 +88,6 @@ namespace FinalWeb.Services.Implementations
             {
                 return false;
             }
-
             restaurant.Name = dto.Name;
             restaurant.Description = dto.Description;
             restaurant.ImageUrl = dto.ImageUrl;

@@ -17,7 +17,7 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(setupAction =>
 {
-    setupAction.AddSecurityDefinition("FinalWebBearerAuth", new OpenApiSecurityScheme()
+    setupAction.AddSecurityDefinition("FinalWebBearerAuth", new OpenApiSecurityScheme() //permite usar Swagger con el token
     {
         Type = SecuritySchemeType.Http,
         Scheme = "Bearer",
@@ -32,7 +32,7 @@ builder.Services.AddSwaggerGen(setupAction =>
                 Reference = new OpenApiReference
                 {
                     Type = ReferenceType.SecurityScheme,
-                    Id = "FinalWebBearerAuth"
+                    Id = "FinalWebBearerAuth"            //tiene que coincidir con el id puesto en la definición
                 }
             },
             new List<string>()
@@ -48,8 +48,8 @@ builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
-builder.Services.AddAuthentication("Bearer")
-    .AddJwtBearer(options =>
+builder.Services.AddAuthentication("Bearer") //"Bearer" es el tipo de autenticación que hay que elegir en Postman para pasar el token
+    .AddJwtBearer(options =>  //se define qué se quiere comprobar del token, la fecha de expiración se valida por defecto
     {
         options.TokenValidationParameters = new()
         {
@@ -72,8 +72,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors(options => options.AllowAnyMethod().AllowAnyHeader().AllowAnyOrigin());
-app.UseHttpsRedirection();
+app.UseCors(options => options.AllowAnyMethod().AllowAnyHeader().WithOrigins("http://localhost:4200")); 
+app.UseHttpsRedirection(); //si vino por http, mandalo a https
 app.UseAuthentication();
 app.UseAuthorization();
 

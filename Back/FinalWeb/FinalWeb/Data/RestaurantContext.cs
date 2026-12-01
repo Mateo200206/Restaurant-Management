@@ -11,5 +11,19 @@ namespace FinalWeb.Data
         public RestaurantContext(DbContextOptions<RestaurantContext> options) : base(options)
         {
         }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Restaurant>()
+                .HasMany(r => r.Categories)
+                .WithOne(c => c.Restaurant)
+                .HasForeignKey(c => c.RestaurantId);
+
+            modelBuilder.Entity<Category>()
+                .HasMany(c => c.Products)
+                .WithOne(p => p.Category)
+                .HasForeignKey(p => p.CategoryId);
+
+            base.OnModelCreating(modelBuilder);
+        }
     }
 }

@@ -19,7 +19,6 @@ export interface UpdateAccountRequest {
   currentPassword: string;
 }
 
-/** Lo que tiene el formulario de registro: igual al RegisterRequest, más la contraseña repetida (que no se manda al back) */
 export interface RegisterFormModel extends RegisterRequest {
   password2: string;
 }

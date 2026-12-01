@@ -14,6 +14,7 @@ export class Login {
   authService = inject(AuthService);
   router = inject(Router);
   loginError = signal(false);
+  sending = signal(false);
 
   loginModel = signal<LoginRequest>({
     email: "",
@@ -28,12 +29,16 @@ export class Login {
   async onLogin(event: Event) {
     this.loginError.set(false)
     event.preventDefault();
-    const resultForm = await this.authService.login(this.loginModel());
-    if (resultForm) {
-      this.router.navigate(["/"]);
-    }else{
-      this.loginError.set(true);
+    this.sending.set(true);
+    try{
+      const resultForm = await this.authService.login(this.loginModel());
+      if (resultForm) {
+        this.router.navigate(["/"]);
+      }else{
+        this.loginError.set(true);
+      }
+    }finally{
+      this.sending.set(false);
     }
   }
-
 }

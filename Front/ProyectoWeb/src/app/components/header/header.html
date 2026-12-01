@@ -1,42 +1,22 @@
 <header>
-  <!-- Botones del nav. From Uiverse.io by Gaurav-WebDev -->
   <nav>
-    <a class="button type1" routerLink="/">
-      <span class="btn-txt">Inicio</span>
-    </a>
+    <a class="button secondary" routerLink="/">Inicio</a>
 
     @if (authService.token()) {
-      <a class="button type1" routerLink="/admin">
-        <span class="btn-txt">Mi panel</span>
-      </a>
-      <button class="button type1" (click)="logout()">
-        <span class="btn-txt">Cerrar sesión</span>
-      </button>
+      <a class="button secondary" routerLink="/admin">Mi panel</a>
+      <button class="secondary" (click)="logout()">Cerrar sesión</button>
     } @else {
-      <a class="button type1" routerLink="/login">
-        <span class="btn-txt">Iniciar sesión</span>
-      </a>
+      <a class="button secondary" routerLink="/login">Iniciar sesión</a>
     }
   </nav>
 
-  <div class="temas">
-    <!-- Toggle de tema. From Uiverse.io by Madflows: https://uiverse.io/Madflows -->
-    <div class="toggle-switch">
-      <label class="switch-label">
-        <input
-          type="checkbox"
-          class="checkbox"
-          aria-label="Cambiar entre tema claro y oscuro"
-          [checked]="themeService.isLight()"
-          (change)="themeService.setTheme(themeService.isLight() ? 'dark' : 'light')">
-        <span class="slider"></span>
-      </label>
-    </div>
+  <div class="theme-controls">
+    <button class="secondary" (click)="onToggleTheme()">
+      @if (themeService.visibleTheme() === "light") { Modo oscuro } @else { Modo claro }
+    </button>
 
-    <!-- Checkbox de Auto. From Uiverse.io by PriyanshuGupta28 -->
     <label class="auto">
-      <input type="checkbox" class="input" [checked]="themeService.theme() === 'auto'" (change)="onToggleAuto()">
-      <span class="custom-checkbox"></span>
+      <input type="checkbox" [checked]="themeService.theme() === 'auto'" (change)="onToggleAuto()">
       Auto
     </label>
   </div>

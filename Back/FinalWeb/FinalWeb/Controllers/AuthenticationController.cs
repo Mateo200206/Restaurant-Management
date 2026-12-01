@@ -24,29 +24,32 @@ namespace FinalWeb.Controllers
         [HttpPost("authenticate")]
         public IActionResult Authenticate(AuthenticationRequestDto authenticationRequestBody)
         {
-            // Paso 1: validar credenciales
             var restaurant = _restaurantService.ValidateRestaurant(authenticationRequestBody);
             if (restaurant is null)
                 return Unauthorized();
 
-            // Paso 2: armar el token
+            //armar el token
             var securityPassword = new SymmetricSecurityKey(
-                Encoding.ASCII.GetBytes(_config["Authentication:SecretForKey"]!));
-            var credentials = new SigningCredentials(securityPassword, SecurityAlgorithms.HmacSha256);
+                Encoding.ASCII.GetBytes(_config["Authentication:SecretForKey"]!));//lee SecretForKey del appsettings y la pasa a bytes
+            var credentials = new SigningCredentials(securityPassword, SecurityAlgorithms.HmacSha256);//firma: con la secretKey y el algoritmo HS256
 
-            var claimsForToken = new List<Claim>();
-            claimsForToken.Add(new Claim("sub", restaurant.Id.ToString()));
-            claimsForToken.Add(new Claim("given_name", restaurant.Name));
-
-            var jwtSecurityToken = new JwtSecurityToken(
+            var claimsForToken = new List<Claim>(); //los claims son datos en clave → valor que permiten guardar información del usuario
+            claimsForToken.Add(new Claim("sub", restaurant.Id.ToString())); //"sub" es una clave estándar para el id
+            claimsForToken.Add(new Claim("given_name", restaurant.Name)); //given_name son las convenciones para nombre
+            
+            //se crea el token con toda la informacion previa
+            var jwtSecurityToken = new JwtSecurityToken( 
+                //payload
                 _config["Authentication:Issuer"],
                 _config["Authentication:Audience"],
                 claimsForToken,
                 DateTime.UtcNow,
                 DateTime.UtcNow.AddDays(7),
+                //con qué se firma
                 credentials);
 
-            var tokenToReturn = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken);
+            //calcula la firma y pasa el token a string: header.payload.firma
+            var tokenToReturn = new JwtSecurityTokenHandler().WriteToken(jwtSecurityToken); 
             return Ok(tokenToReturn);
         }
     }

@@ -1,37 +1,33 @@
-<button class="volver" (click)="volver()">
-  <i class="ph-bold ph-arrow-left" aria-hidden="true"></i> Volver
-</button>
+<a class="back-button" routerLink="/">Volver</a>
 
 @if (loading()) {
   <app-spinner />
 } @else if (product()) {
-  <div class="detalle">
+  <div class="detail">
     @if (product()?.imageUrl) {
-      <img class="foto" [src]="product()?.imageUrl" [alt]="product()?.name">
+      <img [src]="product()?.imageUrl" [alt]="product()?.name">
     }
 
     <div class="info">
-      <h1>
-        {{ product()?.name }}
-        @if (product()?.isFeatured) {
-          <i class="ph-bold ph-push-pin chincheta" role="img" aria-label="Destacado"></i>
-        }
-        @if (product()?.hasHappyHour) {
-          <i class="ph-bold ph-martini happy" role="img" aria-label="Happy hour"></i>
-        }
-      </h1>
+      <h1>{{ product()?.name }}</h1>
 
       @if (product()?.description) {
-        <p class="descripcion">{{ product()?.description }}</p>
+        <p class="description">{{ product()?.description }}</p>
       }
 
-      @if (product()!.discountPercentage > 0) {
-        <span class="etiqueta">
-          <i class="ph-bold ph-tag" aria-hidden="true"></i> -{{ product()?.discountPercentage }}%
-        </span>
-      }
+      <div class="tags">
+        @if (product()?.isFeatured) {
+          <span class="tag">Destacado</span>
+        }
+        @if (product()?.hasHappyHour) {
+          <span class="tag">Happy hour</span>
+        }
+        @if (product()!.discountPercentage > 0) {
+          <span class="tag">-{{ product()?.discountPercentage }}%</span>
+        }
+      </div>
 
-      <div class="precio">
+      <div class="price">
         @if (product()!.discountPercentage > 0) {
           <s>${{ product()?.price }}</s>
         }

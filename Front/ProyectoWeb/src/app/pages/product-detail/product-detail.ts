@@ -2,11 +2,11 @@ import { Component, input, signal, inject, OnInit } from '@angular/core';
 import { Product } from '../../interfaces/product';
 import { ProductsService } from '../../services/products-service';
 import { Spinner } from '../../components/spinner/spinner';
-import { Location } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-product-detail',
-  imports: [Spinner],
+  imports: [Spinner, RouterLink],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.scss',
 })
@@ -15,12 +15,6 @@ export class ProductDetail implements OnInit {
   product = signal<Product | null>(null);
   productsService = inject(ProductsService);
   loading = signal(true);
-
-  location = inject(Location);
-
-  volver() {
-    this.location.back();
-  }
 
   async ngOnInit(){
     try {

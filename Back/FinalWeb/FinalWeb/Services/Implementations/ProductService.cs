@@ -26,7 +26,7 @@ namespace FinalWeb.Services.Implementations
                 Name = product.Name,
                 Description = product.Description,
                 Price = product.Price,
-                FinalPrice = product.Price - product.Price * product.DiscountPercentage / 100,
+                FinalPrice = product.FinalPrice,
                 ImageUrl = product.ImageUrl,
                 IsFeatured = product.IsFeatured,
                 DiscountPercentage = product.DiscountPercentage,
@@ -43,7 +43,7 @@ namespace FinalWeb.Services.Implementations
                 Name = product.Name,
                 Description = product.Description,
                 Price = product.Price,
-                FinalPrice = product.Price - product.Price * product.DiscountPercentage / 100,
+                FinalPrice = product.FinalPrice,
                 ImageUrl = product.ImageUrl,
                 IsFeatured = product.IsFeatured,
                 DiscountPercentage = product.DiscountPercentage,
@@ -66,7 +66,7 @@ namespace FinalWeb.Services.Implementations
                 Name = product.Name,
                 Description = product.Description,
                 Price = product.Price,
-                FinalPrice = product.Price - product.Price * product.DiscountPercentage / 100,
+                FinalPrice = product.FinalPrice,
                 ImageUrl = product.ImageUrl,
                 IsFeatured = product.IsFeatured,
                 DiscountPercentage = product.DiscountPercentage,
@@ -77,7 +77,6 @@ namespace FinalWeb.Services.Implementations
 
         public ProductDto? CreateProduct(CreateProductDto dto, int restaurantId)
         {
-            // La categoría tiene que existir y ser del restaurante logueado
             Category? category = _categoryRepository.GetCategoryById(dto.CategoryId);
             if (category is null || category.RestaurantId != restaurantId)
             {
@@ -103,7 +102,7 @@ namespace FinalWeb.Services.Implementations
                 Name = product.Name,
                 Description = product.Description,
                 Price = product.Price,
-                FinalPrice = product.Price,
+                FinalPrice = product.FinalPrice,
                 ImageUrl = product.ImageUrl,
                 IsFeatured = product.IsFeatured,
                 DiscountPercentage = product.DiscountPercentage,
@@ -114,14 +113,13 @@ namespace FinalWeb.Services.Implementations
 
         public bool UpdateProduct(int productId, CreateProductDto dto, int restaurantId)
         {
-            // el producto tiene que ser del restaurante logueado
+
             Product? product = _productRepository.GetProductById(productId);
             if (product is null || product.Category.RestaurantId != restaurantId)
             {
                 return false;
             }
 
-            // y la categoría nueva también (si no, podría moverlo al menú de otro)
             Category? newCategory = _categoryRepository.GetCategoryById(dto.CategoryId);
             if (newCategory is null || newCategory.RestaurantId != restaurantId)
             {
@@ -185,7 +183,7 @@ namespace FinalWeb.Services.Implementations
             }
 
             string header = "Categoria,Producto,Descripcion,Precio,Descuento,PrecioFinal,Destacado,HappyHour\n";
-
+                                    //combina todos los elementos en un solo resultado
             string menuData = products.Aggregate(header, (result, product) =>
                 result +
                 $"{Quote(product.Category.Name)}," +
@@ -193,7 +191,7 @@ namespace FinalWeb.Services.Implementations
                 $"{Quote(product.Description)}," +
                 $"{product.Price.ToString(CultureInfo.InvariantCulture)}," +
                 $"{product.DiscountPercentage}," +
-                $"{(product.Price - product.Price * product.DiscountPercentage / 100).ToString(CultureInfo.InvariantCulture)}," +
+                $"{product.FinalPrice.ToString(CultureInfo.InvariantCulture)}," + //culture... es para transformar el precio a formato internacional
                 $"{(product.IsFeatured ? "Si" : "No")}," +
                 $"{(product.HasHappyHour ? "Si" : "No")}\n"
             );
@@ -201,7 +199,7 @@ namespace FinalWeb.Services.Implementations
             return menuData;
         }
 
-        // Pone el texto entre comillas para que una coma dentro del texto no rompa las columnas
+        //pone el texto entre comillas para que una coma dentro del texto no rompa las columnas
         private static string Quote(string? text)
         {
             return "\"" + (text ?? "").Replace("\"", "\"\"") + "\"";

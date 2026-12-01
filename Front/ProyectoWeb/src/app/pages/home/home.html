@@ -3,14 +3,13 @@
 @if (loading()) {
   <app-spinner />
 } @else {
-  <!-- Tarjetas. From Uiverse.io by janisar-hyder -->
-  <div class="tarjetas">
+  <div class="restaurant-grid">
     @for (restaurant of restaurantsService.restaurants(); track restaurant.id) {
-      <a class="card" [routerLink]="['/restaurant', restaurant.id]">
-        <h2>{{ restaurant.name }}</h2>
+      <a class="restaurant-card" [routerLink]="['/restaurant', restaurant.id]">
         @if (restaurant.imageUrl) {
-          <img class="image" [src]="restaurant.imageUrl" [alt]="restaurant.name">
+          <img [src]="restaurant.imageUrl" [alt]="restaurant.name">
         }
+        <h2>{{ restaurant.name }}</h2>
         <p>{{ restaurant.description }}</p>
       </a>
     }

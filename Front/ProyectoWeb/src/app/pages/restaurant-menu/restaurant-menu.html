@@ -1,9 +1,11 @@
+<a class="back-button" routerLink="/">Volver</a>
+
 @if (loading()) {
   <app-spinner />
 } @else {
-  <div class="encabezado">
+  <div class="page-header">
     @if (restaurant()?.imageUrl) {
-      <img class="foto" [src]="restaurant()?.imageUrl" [alt]="restaurant()?.name">
+      <img class="photo" [src]="restaurant()?.imageUrl" [alt]="restaurant()?.name">
     }
     <div>
       <h1>{{ restaurant()?.name }}</h1>
@@ -11,17 +13,12 @@
     </div>
   </div>
 
-  <p class="referencias">
-    <span><i class="ph-bold ph-push-pin chincheta" aria-hidden="true"></i> Destacado</span>
-    <span><i class="ph-bold ph-martini happy" aria-hidden="true"></i> Happy hour</span>
-  </p>
-
-  <nav class="categorias" aria-label="Filtrar por categoría">
-    <button class="pill" [class.activo]="selectedCategoryId() === null" (click)="selectedCategoryId.set(null)">
+  <nav class="categories">
+    <button class="secondary" [class.active]="selectedCategoryId() === null" (click)="selectedCategoryId.set(null)">
       Todas
     </button>
     @for (category of categoriesService.categories(); track category.id) {
-      <button class="pill" [class.activo]="selectedCategoryId() === category.id" (click)="selectedCategoryId.set(category.id)">
+      <button class="secondary" [class.active]="selectedCategoryId() === category.id" (click)="selectedCategoryId.set(category.id)">
         {{ category.name }}
       </button>
     }
@@ -29,35 +26,31 @@
 
   @for (category of categoriesService.categories(); track category.id) {
     @if (selectedCategoryId() === category.id || selectedCategoryId() === null) {
-      <section class="categoria">
+      <section class="category">
         <h2>{{ category.name }}</h2>
 
         @for (product of productsService.products(); track product.id) {
           @if (product.categoryId === category.id) {
-            <article class="producto">
-              <div class="info">
-                <a class="nombre" [routerLink]="['/product', product.id]">
-                  <h3>
-                    {{ product.name }}
-                    @if (product.isFeatured) {
-                      <i class="ph-bold ph-push-pin chincheta" role="img" aria-label="Destacado"></i>
-                    }
-                    @if (product.hasHappyHour) {
-                      <i class="ph-bold ph-martini happy" role="img" aria-label="Happy hour"></i>
-                    }
-                  </h3>
-                </a>
+            <article class="product">
+              <div>
+                <h3><a [routerLink]="['/product', product.id]">{{ product.name }}</a></h3>
                 @if (product.description) {
-                  <p class="descripcion">{{ product.description }}</p>
+                  <p class="description">{{ product.description }}</p>
                 }
-                @if (product.discountPercentage > 0) {
-                  <span class="etiqueta">
-                    <i class="ph-bold ph-tag" aria-hidden="true"></i> -{{ product.discountPercentage }}%
-                  </span>
-                }
+                <div class="tags">
+                  @if (product.isFeatured) {
+                    <span class="tag">Destacado</span>
+                  }
+                  @if (product.hasHappyHour) {
+                    <span class="tag">Happy hour</span>
+                  }
+                  @if (product.discountPercentage > 0) {
+                    <span class="tag">-{{ product.discountPercentage }}%</span>
+                  }
+                </div>
               </div>
 
-              <div class="precio">
+              <div class="price">
                 @if (product.discountPercentage > 0) {
                   <s>${{ product.price }}</s>
                 }

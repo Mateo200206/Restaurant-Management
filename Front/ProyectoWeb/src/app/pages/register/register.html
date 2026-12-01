@@ -1,45 +1,44 @@
-<!-- Formulario. From Uiverse.io by Yaya12085 -->
-<form class="form" (submit)="onRegister($event)">
-  <h1 class="title">Registrate</h1>
+<form class="card" (submit)="onRegister($event)">
+  <h1>Registrate</h1>
   <p class="message">Creá la cuenta de tu restaurante y armá tu carta digital.</p>
 
   <label>
-    <input class="input" type="text" placeholder=" " [formField]="registerForm.name">
-    <span>Nombre del restaurante</span>
+    Nombre del restaurante
+    <input type="text" [formField]="registerForm.name">
   </label>
 
   <label>
-    <input class="input" type="email" placeholder=" " [formField]="registerForm.email">
-    <span>Email</span>
+    Email
+    <input type="email" [formField]="registerForm.email">
   </label>
 
   <label>
-    <input class="input" type="password" placeholder=" " [formField]="registerForm.password">
-    <span>Contraseña</span>
+    Contraseña
+    <input type="password" [formField]="registerForm.password">
   </label>
 
   <label>
-    <input class="input" type="password" placeholder=" " [formField]="registerForm.password2">
-    <span>Repetir contraseña</span>
+    Repetir contraseña
+    <input type="password" [formField]="registerForm.password2">
   </label>
   @if (registerForm.password2().invalid() && registerModel().password2 !== "") {
-    <p class="error">Las contraseñas no coinciden</p>
+    <p class="error-text">Las contraseñas no coinciden</p>
   }
 
   <label>
-    <textarea class="input" placeholder=" " [formField]="registerForm.description"></textarea>
-    <span>Descripción (opcional)</span>
+    Descripción (opcional)
+    <textarea [formField]="registerForm.description"></textarea>
   </label>
 
   <label>
-    <input class="input" type="url" placeholder=" " [formField]="registerForm.imageUrl">
-    <span>URL de imagen (opcional)</span>
+    URL de imagen (opcional)
+    <input type="url" [formField]="registerForm.imageUrl">
   </label>
 
   @if (registerError()) {
-    <p class="error">Revisá haber completado bien todos los campos.</p>
+    <p class="error-text">Revisá haber completado bien todos los campos.</p>
   }
 
-  <button class="submit" [disabled]="registerForm().invalid()">Registrarse</button>
-  <p class="signin">¿Ya tenés cuenta? <a routerLink="/login">Iniciá sesión</a></p>
+  <button type="submit" [disabled]="registerForm().invalid() || sending()">Registrarse</button>
+  <p class="message center">¿Ya tenés cuenta? <a routerLink="/login">Iniciá sesión</a></p>
 </form>

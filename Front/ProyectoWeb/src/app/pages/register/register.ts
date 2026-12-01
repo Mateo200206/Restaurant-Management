@@ -14,6 +14,7 @@ export class Register {
   router = inject(Router);
   registerError = signal(false);
   authService = inject(AuthService);
+  sending = signal(false);
 
   registerModel = signal<RegisterFormModel>({
     email: "",
@@ -28,7 +29,6 @@ export class Register {
     email(schema.email);
     required(schema.password);
     required(schema.name);
-    // La contraseña repetida tiene que ser igual a la primera
     validate(schema.password2, ({ value }) => {
       if (value() === this.registerModel().password) return null;
       return { kind: "passwordMatch", message: "Las contraseñas no coinciden" };
@@ -38,19 +38,23 @@ export class Register {
   async onRegister(event: Event) {
     this.registerError.set(false)
     event.preventDefault();
-    // Armo lo que se manda al back, sin la contraseña repetida
-    const data: RegisterRequest = {
-      email: this.registerModel().email,
-      password: this.registerModel().password,
-      name: this.registerModel().name,
-      description: this.registerModel().description,
-      imageUrl: this.registerModel().imageUrl
-    };
-    const resultForm = await this.authService.register(data);
-    if (resultForm) {
-      this.router.navigate(["/login"]);
-    }else{
-      this.registerError.set(true);
+    this.sending.set(true);
+    try{
+      const data: RegisterRequest = {
+        email: this.registerModel().email,
+        password: this.registerModel().password,
+        name: this.registerModel().name,
+        description: this.registerModel().description,
+        imageUrl: this.registerModel().imageUrl
+      };
+      const resultForm = await this.authService.register(data);
+      if (resultForm) {
+        this.router.navigate(["/login"]);
+      }else{
+        this.registerError.set(true);
+      }
+    }finally{
+      this.sending.set(false);
     }
   }
 }

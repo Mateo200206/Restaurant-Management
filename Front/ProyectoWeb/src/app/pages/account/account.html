@@ -1,40 +1,44 @@
-<!-- Formulario. From Uiverse.io by Yaya12085 -->
-<form class="form" (submit)="onSubmit($event)">
-  <h1 class="title">Mi cuenta</h1>
+@if (loading()) {
+  <app-spinner />
+}@else { 
+  <form class="card" (submit)="onSubmit($event)">
+    <a class="back-button" routerLink="/admin">Volver</a>
+    <h1>Mi cuenta</h1>
 
-  <label>
-    <input class="input" type="text" placeholder=" " [formField]="accountForm.name">
-    <span>Nombre del restaurante</span>
-  </label>
-
-  <label>
-    <textarea class="input" placeholder=" " [formField]="accountForm.description"></textarea>
-    <span>Descripción</span>
-  </label>
-
-  <label>
-    <input class="input" type="url" placeholder=" " [formField]="accountForm.imageUrl">
-    <span>URL de imagen</span>
-  </label>
-
-  <label>
-    <input class="input" type="password" placeholder=" " [formField]="accountForm.password">
-    <span>Nueva contraseña</span>
-  </label>
-  <p class="message">Dejala vacía si no la querés cambiar.</p>
-
-  @if (accountModel().password !== "") {
     <label>
-      <input class="input" type="password" placeholder=" " [formField]="accountForm.currentPassword">
-      <span>Contraseña actual</span>
+      Nombre del restaurante
+      <input type="text" [formField]="accountForm.name">
     </label>
-  }
 
-  <button class="submit" [disabled]="accountForm().invalid()">Guardar cambios</button>
-</form>
+    <label>
+      Descripción
+      <textarea [formField]="accountForm.description"></textarea>
+    </label>
 
-<section class="form">
-  <h2 class="title">Borrar cuenta</h2>
-  <p class="message">Se borran también todas tus categorías y productos. No se puede deshacer.</p>
-  <button class="submit peligro" type="button" (click)="onDeleteAccount()">Borrar mi cuenta</button>
-</section>
+    <label>
+      URL de imagen
+      <input type="url" [formField]="accountForm.imageUrl">
+    </label>
+
+    <label>
+      Nueva contraseña
+      <input type="password" [formField]="accountForm.password">
+    </label>
+    <p class="message">Dejala vacía si no la querés cambiar.</p>
+
+    @if (accountModel().password !== "") {
+      <label>
+        Contraseña actual
+        <input type="password" [formField]="accountForm.currentPassword">
+      </label>
+    }
+
+    <button type="submit" [disabled]="accountForm().invalid() || sending()">Guardar cambios</button>
+  </form>
+
+  <section class="card">
+    <h2>Borrar cuenta</h2>
+    <p class="message">Se borran también todas tus categorías y productos. No se puede deshacer.</p>
+    <button class="danger" type="button" (click)="onDeleteAccount()">Borrar mi cuenta</button>
+  </section>
+}

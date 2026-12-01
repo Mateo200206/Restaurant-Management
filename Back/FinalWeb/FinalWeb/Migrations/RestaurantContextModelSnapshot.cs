@@ -33,7 +33,7 @@ namespace FinalWeb.Migrations
 
                     b.HasIndex("RestaurantId");
 
-                    b.ToTable("Categories");
+                    b.ToTable("Categories", (string)null);
                 });
 
             modelBuilder.Entity("FinalWeb.Entities.Product", b =>
@@ -71,7 +71,7 @@ namespace FinalWeb.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", (string)null);
                 });
 
             modelBuilder.Entity("FinalWeb.Entities.Restaurant", b =>
@@ -100,7 +100,7 @@ namespace FinalWeb.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Restaurants");
+                    b.ToTable("Restaurants", (string)null);
                 });
 
             modelBuilder.Entity("FinalWeb.Entities.Category", b =>

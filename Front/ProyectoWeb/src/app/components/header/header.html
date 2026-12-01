@@ -9,15 +9,4 @@
       <a class="button secondary" routerLink="/login">Iniciar sesión</a>
     }
   </nav>
-
-  <div class="theme-controls">
-    <button class="secondary" (click)="onToggleTheme()">
-      @if (themeService.visibleTheme() === "light") { Modo oscuro } @else { Modo claro }
-    </button>
-
-    <label class="auto">
-      <input type="checkbox" [checked]="themeService.theme() === 'auto'" (change)="onToggleAuto()">
-      Auto
-    </label>
-  </div>
 </header>

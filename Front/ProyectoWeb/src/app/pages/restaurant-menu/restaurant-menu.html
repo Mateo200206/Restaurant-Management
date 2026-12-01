@@ -1,4 +1,4 @@
-<a class="back-button" routerLink="/">Volver</a>
+<a routerLink="/">Volver</a>
 
 @if (loading()) {
   <app-spinner />
@@ -12,6 +12,8 @@
       <p>{{ restaurant()?.description }}</p>
     </div>
   </div>
+
+  <input class="search" type="text" placeholder="Buscar producto..." [formField]="searchForm.text">
 
   <nav class="categories">
     <button class="secondary" [class.active]="selectedCategoryId() === null" (click)="selectedCategoryId.set(null)">
@@ -29,7 +31,7 @@
       <section class="category">
         <h2>{{ category.name }}</h2>
 
-        @for (product of productsService.products(); track product.id) {
+        @for (product of filteredProducts(); track product.id) {
           @if (product.categoryId === category.id) {
             <article class="product">
               <div>
@@ -37,7 +39,7 @@
                 @if (product.description) {
                   <p class="description">{{ product.description }}</p>
                 }
-                <div class="tags">
+                <div>
                   @if (product.isFeatured) {
                     <span class="tag">Destacado</span>
                   }
@@ -50,7 +52,7 @@
                 </div>
               </div>
 
-              <div class="price">
+              <div>
                 @if (product.discountPercentage > 0) {
                   <s>${{ product.price }}</s>
                 }

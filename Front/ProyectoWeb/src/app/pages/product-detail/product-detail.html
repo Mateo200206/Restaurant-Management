@@ -1,4 +1,4 @@
-<a class="back-button" routerLink="/">Volver</a>
+<a routerLink="/">Volver</a>
 
 @if (loading()) {
   <app-spinner />
@@ -8,14 +8,14 @@
       <img [src]="product()?.imageUrl" [alt]="product()?.name">
     }
 
-    <div class="info">
+    <div>
       <h1>{{ product()?.name }}</h1>
 
       @if (product()?.description) {
         <p class="description">{{ product()?.description }}</p>
       }
 
-      <div class="tags">
+      <div>
         @if (product()?.isFeatured) {
           <span class="tag">Destacado</span>
         }

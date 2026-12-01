@@ -13,7 +13,7 @@
   <section class="block">
     <h2>Mis categorías</h2>
 
-    <form class="new-category" (submit)="onSubmitCategory($event)">
+    <form (submit)="onSubmitCategory($event)">
       <input type="text" placeholder="Nombre de la categoría" [formField]="categoryForm.name">
 
       @if (editingCategoryId()) {
@@ -25,11 +25,11 @@
     </form>
 
     @for (category of categoriesService.myCategories(); track category.id) {
-      <div class="row" [class.editing]="editingCategoryId() === category.id">
+      <div class="row">
         <span>{{ category.name }}</span>
         <div class="buttons">
-          <button class="secondary small" (click)="onEditCategory(category)">Editar</button>
-          <button class="danger small" (click)="onDeleteCategory(category.id)">Eliminar</button>
+          <button class="secondary" (click)="onEditCategory(category)">Editar</button>
+          <button class="danger" (click)="onDeleteCategory(category.id)">Eliminar</button>
         </div>
       </div>
     } @empty {
@@ -42,11 +42,11 @@
 
     @if (categoriesService.myCategories().length > 0) {
       <nav class="filter">
-        <button class="secondary small" [class.active]="filterCategoryId() === null" (click)="filterCategoryId.set(null)">
+        <button class="secondary" [class.active]="filterCategoryId() === null" (click)="filterCategoryId.set(null)">
           Todas
         </button>
         @for (category of categoriesService.myCategories(); track category.id) {
-          <button class="secondary small" [class.active]="filterCategoryId() === category.id" (click)="filterCategoryId.set(category.id)">
+          <button class="secondary" [class.active]="filterCategoryId() === category.id" (click)="filterCategoryId.set(category.id)">
             {{ category.name }}
           </button>
         }
@@ -58,7 +58,7 @@
         <div>
           <p class="message">{{ categoryName(product.categoryId) }}</p>
           <h3>{{ product.name }}</h3>
-          <div class="tags">
+          <div>
             @if (product.isFeatured) {
               <span class="tag">Destacado</span>
             }
@@ -66,7 +66,7 @@
               <span class="tag">Happy hour</span>
             }
           </div>
-          <p class="price">
+          <p>
             @if (product.discountPercentage > 0) {
               <s>${{ product.price }}</s>
             }
@@ -75,11 +75,11 @@
         </div>
 
         <div class="buttons">
-          <button class="secondary small" (click)="onToggleHappyHour(product.id, !product.hasHappyHour)">
+          <button class="secondary" (click)="onToggleHappyHour(product.id, !product.hasHappyHour)">
             @if (product.hasHappyHour) { Quitar happy hour } @else { Activar happy hour }
           </button>
-          <a class="button secondary small" [routerLink]="['/admin/products', product.id, 'edit']">Editar</a>
-          <button class="danger small" (click)="onDeleteProduct(product.id)">Eliminar</button>
+          <a class="button secondary" [routerLink]="['/admin/products', product.id, 'edit']">Editar</a>
+          <button class="danger" (click)="onDeleteProduct(product.id)">Eliminar</button>
         </div>
       </article>
     } @empty {

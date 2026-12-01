@@ -32,7 +32,7 @@ builder.Services.AddSwaggerGen(setupAction =>
                 Reference = new OpenApiReference
                 {
                     Type = ReferenceType.SecurityScheme,
-                    Id = "FinalWebBearerAuth"            //tiene que coincidir con el id puesto en la definición
+                    Id = "FinalWebBearerAuth"            
                 }
             },
             new List<string>()
@@ -48,8 +48,8 @@ builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
-builder.Services.AddAuthentication("Bearer") //"Bearer" es el tipo de autenticación que hay que elegir en Postman para pasar el token
-    .AddJwtBearer(options =>  //se define qué se quiere comprobar del token, la fecha de expiración se valida por defecto
+builder.Services.AddAuthentication("Bearer")                     //"Bearer" es el tipo de autenticación que hay que elegir en Postman para pasar el token
+    .AddJwtBearer(options =>                                    //se define qué se quiere comprobar del token, la fecha de expiración se valida por defecto
     {
         options.TokenValidationParameters = new()
         {
@@ -73,7 +73,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors(options => options.AllowAnyMethod().AllowAnyHeader().WithOrigins("http://localhost:4200", "https://restaurant-management-phi-bice.vercel.app"));
-app.UseHttpsRedirection(); //si vino por http, mandalo a https
+app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 

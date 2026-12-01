@@ -126,7 +126,7 @@ a {
 //links como boron
 button, .button {
   display: inline-block;
-  font: var(--font);
+  font-family: var(--font);
   font-weight: 700;
   background-color: var(--color-primary);
   color: var(--color-second-background);
@@ -235,7 +235,7 @@ form label {
 
 input, textarea, select {
   width: 100%;
-  font: var(--font);
+  font-family: var(--font);
   font-weight: 400;
   background-color: var(--color-second-background);
   color: var(--color-text);

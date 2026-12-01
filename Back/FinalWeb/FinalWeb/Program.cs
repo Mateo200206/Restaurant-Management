@@ -72,7 +72,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseCors(options => options.AllowAnyMethod().AllowAnyHeader().WithOrigins("http://localhost:4200")); 
+app.UseCors(options => options.AllowAnyMethod().AllowAnyHeader().WithOrigins("http://localhost:4200", "https://restaurant-management-phi-bice.vercel.app"));
 app.UseHttpsRedirection(); //si vino por http, mandalo a https
 app.UseAuthentication();
 app.UseAuthorization();
